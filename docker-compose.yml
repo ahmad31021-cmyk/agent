@@ -1,0 +1,32 @@
+# docker-compose.yml
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: fifa_agent_backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env
+    volumes:
+      - qdrant_data:/app/local_qdrant_db
+      - hf_cache:/root/.cache/huggingface
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    container_name: fifa_agent_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      # YAHAN APNE DROPLET KI IP LIKHNA LAZMI HAI
+      - NEXT_PUBLIC_API_URL=http://TUMHARI_DROPLET_IP:8000/api 
+    restart: unless-stopped
+    depends_on:
+      - backend
+
+# Volumes to prevent data loss on container restart
+volumes:
+  qdrant_data:
+  hf_cache:

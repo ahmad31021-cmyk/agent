@@ -1,0 +1,4 @@
+.env
+backend/.env
+local_qdrant_db/
+qdrant_data/
